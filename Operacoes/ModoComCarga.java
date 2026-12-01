@@ -6,9 +6,10 @@ public class ModoComCarga implements ModoOperacao {
     private ModoOperacao modoBase;
 
     public ModoComCarga(ModoOperacao modoBase) {
-        if (modoBase != null){
-            this.modoBase = modoBase;
+        if (modoBase == null) {
+            throw new IllegalArgumentException("O modo base não pode ser nulo");
         }
+        this.modoBase = modoBase;
     }
 
     @Override

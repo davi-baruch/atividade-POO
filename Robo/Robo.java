@@ -11,18 +11,21 @@ public abstract class Robo{
 
     // Construtor
     public Robo(String nome, int id, int bateria){
-        if (nome != null){
-            this.nome = nome;
+        if (nome == null) {
+            throw new IllegalArgumentException("O nome do robô não pode ser nulo");
         }
-        else{
-            this.nome = "robo";
+
+        if (id < 0) {
+            throw new IllegalArgumentException("O id do robô não pode ser negativo");
         }
-        if (id > 0){
-            this.id = id;
+
+        if (bateria < 0 || bateria > 100){
+            throw new IllegalArgumentException("A bateria do robô deve estar entre 0 e 100");
         }
-        if (bateria >= 0 && bateria <= 100){
-            this.bateria = bateria;
-        }
+
+        this.nome = nome;
+        this.id = id;
+        this.bateria = bateria;
     }
 
     // Métodos
@@ -62,17 +65,21 @@ public abstract class Robo{
     }
 
     public void ativarModo(ModoOperacao modo){
-        if(modo != null){
-            bateria(modo.calcularGasto(this));
-            verificarBateria();
+        if(modo == null){
+            throw new IllegalArgumentException("O modo não pode ser nulo");
         }
+
+        bateria(modo.calcularGasto(this));
+        verificarBateria();
     }
 
     public void receberEfeito(Efeito efeito){
-        if(efeito != null){
-            bateria(efeito.aplicarEfeito(this));
-            verificarBateria();
+        if(efeito == null){
+            throw new IllegalArgumentException("O efeito não pode ser nulo");
         }
+
+        bateria(efeito.aplicarEfeito(this));
+        verificarBateria();
     }
 
     // Getters
@@ -90,6 +97,10 @@ public abstract class Robo{
 
     // Setters
     public void setNome(String nome){
+        if (nome == null) {
+            throw new IllegalArgumentException("O novo nome não pode ser null");
+        }
+        
         this.nome = nome;
     }
 }
